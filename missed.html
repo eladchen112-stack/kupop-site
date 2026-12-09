@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuPop: מה חיכה לך בחנות?</title>
+<meta name="description" content="בוחרים חנות ומסמנים אילו מועדונים וכרטיסים יש לכם, ורואים אילו הטבות יש שם, עם מקור רשמי לכל אחת. בלי התקנה ובלי הרשמה.">
+<meta name="theme-color" content="#06130D">
+<link rel="canonical" href="https://www.kupop.co.il/missed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KuPop">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://www.kupop.co.il/missed.html">
+<meta property="og:title" content="מה חיכה לך בהזמנה האחרונה?">
+<meta property="og:description" content="בוחרים חנות ומסמנים מה יש לכם. 10 שניות, בלי התקנה.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="nav.css">
+<script src="nav.js"></script>
+<style>
+.search{position:relative; margin-top:18px}
+.search input{width:100%; min-height:52px; padding:12px 16px; font:inherit; font-size:1.05rem; color:var(--text); background:var(--bg);
+  border:1.5px solid var(--muted); border-radius:16px; -webkit-appearance:none; appearance:none}
+.search input:focus-visible{border-color:var(--green); border-radius:16px; outline-offset:2px}
+.hits{list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px}
+.hits li{margin:0}
+.hits button{width:100%; display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:48px; padding:8px 16px;
+  font:inherit; color:var(--text); text-align:start; background:var(--bg); border:0; border-radius:14px; cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--line)}
+.hits button:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.tag{font-size:.85rem; color:var(--muted); white-space:nowrap}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0}
+.chip{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border-radius:999px; cursor:pointer;
+  background:var(--bg); box-shadow:inset 0 0 0 1.5px var(--line); font-weight:500; user-select:none}
+.chip input{position:absolute; opacity:0; width:1px; height:1px}
+.chip:has(input:checked){background:rgba(20,128,79,.14); box-shadow:inset 0 0 0 1.5px var(--green)}
+.chip:has(input:focus-visible){outline:3px solid var(--gold); outline-offset:3px}
+.chip .mark{width:18px; height:18px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--muted); flex:none}
+.chip:has(input:checked) .mark{background:var(--green); box-shadow:none}
+.card{padding:16px 18px; border-radius:18px; background:var(--bg); box-shadow:inset 0 0 0 1px var(--line); margin:10px 0}
+.card h3{margin:0; font-size:1.05rem; font-weight:700; line-height:1.45}
+.card .row{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:.9rem; color:var(--muted)}
+.val{display:inline-block; padding:2px 10px; border-radius:999px; background:var(--gold); color:#1B1400; font-weight:700; font-size:.85rem}
+.code{font-family:ui-monospace,Consolas,monospace; direction:ltr; unicode-bidi:isolate; padding:1px 8px; border-radius:8px;
+  background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); color:var(--text)}
+.unsure{color:var(--error)}
+.big{font-size:clamp(1.3rem,3.4vw,1.7rem); font-weight:900; margin:6px 0 0}
+details{margin:14px 0 0}
+summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-items:center}
+.cta{margin-top:20px; padding:20px 22px; border-radius:20px; background:var(--ink); color:#fff}
+.cta p{margin:0 0 12px}
+.cta a.btn{display:inline-flex; align-items:center; min-height:48px; padding:0 26px; border-radius:999px; background:var(--gold);
+  color:#1B1400; font-weight:700; text-decoration:none}
+.status{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="logo.svg" alt="">KuPop</a>
+  <button class="nav-btn" id="nav-btn" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav class="nav-menu" id="nav-menu" aria-label="תפריט ראשי">
+    <ul class="nav-links">
+      <li><a href="./#how">איך זה עובד</a></li>
+      <li><a href="missed.html" aria-current="page">מה חיכה לי?</a></li>
+      <li><a href="./#faq">שאלות נפוצות</a></li>
+      <li><a href="contact.html">יצירת קשר</a></li>
+    </ul>
+    <a class="nav-join" href="./#join">הצטרפות לבדיקה</a>
+  </nav>
+</header>
+<main>
+<section>
+  <h1>מה חיכה לך בהזמנה האחרונה?</h1>
+  <p>בוחרים את החנות ומסמנים אילו מועדונים וכרטיסים יש לכם. לא צריך להתקין כלום, והבחירות נשארות בדפדפן שלכם.</p>
+
+  <div class="search">
+    <label for="q"><strong>באיזו חנות קניתם?</strong></label>
+    <input id="q" type="search" autocomplete="off" placeholder="למשל: טרמינל X, פוקס, shein" aria-describedby="status" aria-controls="hits">
+    <ul class="hits" id="hits" aria-label="חנויות שנמצאו"></ul>
+  </div>
+  <p class="status" id="status" role="status">טוען את רשימת ההטבות…</p>
+</section>
+
+<section id="result" hidden>
+  <h2 id="store-title" style="margin-top:0"></h2>
+
+  <div id="pick" hidden>
+    <p style="margin-bottom:0"><strong>מה מזה יש לכם?</strong> ההטבות כאן תלויות במועדונים ובכרטיסים האלה.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="yours-box">
+    <p class="big" id="yours-head"></p>
+    <div id="yours"></div>
+  </div>
+
+  <details id="had-box" hidden><summary id="had-head"></summary><div id="had"></div></details>
+  <details id="before-box" hidden><summary id="before-head"></summary>
+    <p class="meta">קאשבק דרך אתר קאשבק ושוברים שקונים מראש עובדים רק אם נכנסים דרכם לפני הקנייה.</p>
+    <div id="before"></div></details>
+
+  <div class="cta">
+    <p><strong>KuPop מקפיצה את זה לבד,</strong> ברגע שנכנסים לחנות באפליקציה או באתר בכרום. בלי לחפש ובלי לזכור.</p>
+    <a class="btn" href="./#join">הצטרפות לבדיקה</a>
+  </div>
+  <p class="meta">מידע בלבד. כל הטבה מגיעה מעמוד רשמי (הקישור "מקור"), ותנאים יכולים להשתנות, אז בודקים בחנות לפני התשלום.
+    חסרה הטבה או חנות? <a href="contact.html">ספרו לנו</a>.</p>
+</section>
+</main>
+
+<footer>
+  <a href="./">KuPop</a><a href="missed.html" aria-current="page">מה חיכה לי?</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="contact.html">יצירת קשר</a>
+</footer>
+
+<script src="missed.js"></script>
+<script>
+// The page reads the same public files the app reads. Nothing is sent anywhere:
+// the store and the picked clubs stay in this browser (localStorage).
+(function () {
+  var DATA = 'https://data.kupop.co.il';
+  var M = window.KuPopMissed;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { benefits: [], stores: [], clubs: {}, store: null, owned: load() };
+
+  function load() { try { return JSON.parse(localStorage.getItem('kupop.owned') || '[]'); } catch (e) { return []; } }
+  function save() { try { localStorage.setItem('kupop.owned', JSON.stringify(state.owned)); } catch (e) {} }
+  function today() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date()); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function dmy(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? (+p[2]) + '.' + (+p[1]) + '.' + p[0] : ''; }
+  function clubName(id) { return (state.clubs[id] && state.clubs[id].name) || id; }
+  function checkoutCount(storeId) {
+    var t = today();
+    return state.benefits.filter(function (b) { return b.storeId === storeId && M.AT_CHECKOUT[b.type] && b.validOnline !== 'no' && !(b.validTo && b.validTo < t); }).length;
+  }
+
+  Promise.all([fetch(DATA + '/benefits.json').then(function (r) { return r.json(); }),
+               fetch(DATA + '/catalog.json').then(function (r) { return r.json(); })])
+    .then(function (res) {
+      state.benefits = res[0].benefits || [];
+      state.stores = res[1].stores || [];
+      (res[1].memberships || []).forEach(function (m) { state.clubs[m.id] = m; });
+      $('status').textContent = 'יש לנו ' + state.stores.length.toLocaleString('he-IL') + ' חנויות. התחילו להקליד.';
+      var pre = new URLSearchParams(location.search).get('store');
+      var s = pre && state.stores.filter(function (x) { return x.id === pre; })[0];
+      if (s) choose(s);
+    })
+    .catch(function () { $('status').textContent = 'לא הצלחנו לטעון את ההטבות. נסו לרענן בעוד רגע.'; });
+
+  $('q').addEventListener('input', function () {
+    var hits = M.searchStores(this.value, state.stores).slice(0, 8);
+    var ul = $('hits'); ul.textContent = '';
+    hits.forEach(function (s) {
+      var li = el('li'), b = el('button'); b.type = 'button';
+      b.appendChild(el('span', null, s.name));
+      var n = checkoutCount(s.id);
+      b.appendChild(el('span', 'tag', n ? n + ' הטבות בקופה' : 'אין עדיין הטבה בקופה'));
+      b.addEventListener('click', function () { choose(s); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    if (this.value.trim() && !hits.length) $('status').textContent = 'לא מצאנו חנות בשם הזה. אפשר לנסות את שם האתר, למשל terminalx.';
+  });
+
+  function choose(s) {
+    state.store = s;
+    $('q').value = s.name; $('hits').textContent = '';
+    history.replaceState(null, '', '?store=' + encodeURIComponent(s.id));
+    $('result').hidden = false;
+    $('store-title').textContent = s.name;
+    renderChips(); render();
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderChips() {
+    var ids = {};
+    var r = M.missedFor({ storeId: state.store.id, owned: [], today: today(), benefits: state.benefits });
+    r.yours.concat(r.ifYouHad).forEach(function (b) {
+      (b.requires || []).forEach(function (id) { ids[id] = true; });
+      if (b.requiresCardNetwork) ids[b.requiresCardNetwork] = true;
+    });
+    var box = $('chips'); box.textContent = '';
+    Object.keys(ids).sort(function (a, b) { return clubName(a).localeCompare(clubName(b), 'he'); }).forEach(function (id) {
+      var lab = el('label', 'chip'), inp = el('input'); inp.type = 'checkbox'; inp.checked = state.owned.indexOf(id) >= 0;
+      inp.addEventListener('change', function () {
+        state.owned = state.owned.filter(function (x) { return x !== id; });
+        if (inp.checked) state.owned.push(id);
+        save(); render();
+      });
+      lab.appendChild(inp); lab.appendChild(el('span', 'mark')); lab.appendChild(el('span', null, clubName(id)));
+      box.appendChild(lab);
+    });
+    $('pick').hidden = !Object.keys(ids).length;
+  }
+
+  function card(b, showNeeds) {
+    var c = el('div', 'card');
+    c.appendChild(el('h3', null, b.title));
+    var row = el('div', 'row');
+    var v = M.valueLabel(b.discount); if (v) row.appendChild(el('span', 'val', v));
+    if (b.code) { var k = el('span'); k.appendChild(document.createTextNode('קוד: ')); k.appendChild(el('span', 'code', b.code)); row.appendChild(k); }
+    if (showNeeds) {
+      var needs = (b.requires || []).map(clubName);
+      if (b.requiresCardNetwork) needs.push(clubName(b.requiresCardNetwork));
+      if (needs.length) row.appendChild(el('span', null, 'צריך: ' + needs.join(' או ')));
+    }
+    if (b.unsureOnline) row.appendChild(el('span', 'unsure', 'לא בדקנו שתקף גם באתר'));
+    if (b.validTo) row.appendChild(el('span', null, 'עד ' + dmy(b.validTo)));
+    if (b.sourceUrl) { var a = el('a', null, 'מקור'); a.href = b.sourceUrl; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
+    if (b.lastVerified) row.appendChild(el('span', null, 'נבדק ' + dmy(b.lastVerified)));
+    c.appendChild(row);
+    return c;
+  }
+
+  function fill(id, list, showNeeds) { var box = $(id); box.textContent = ''; list.forEach(function (b) { box.appendChild(card(b, showNeeds)); }); }
+
+  function render() {
+    var r = M.missedFor({ storeId: state.store.id, owned: state.owned, today: today(), benefits: state.benefits });
+    var n = r.yours.length;
+    $('yours-head').textContent = n === 0
+      ? (r.ifYouHad.length ? 'עם מה שסימנתם, אין כאן הטבה בקופה.' : 'אין לנו עדיין הטבה בקופה ' + (/^[֐-׿]/.test(state.store.name) ? 'ב' : 'ב-') + state.store.name + '.')
+      : n === 1 ? 'הטבה אחת חיכתה לכם בקופה:' : n + ' הטבות חיכו לכם בקופה:';
+    fill('yours', r.yours, true);
+    $('had-box').hidden = !r.ifYouHad.length;
+    $('had-head').textContent = r.ifYouHad.length + ' הטבות נוספות עם מועדון או כרטיס שלא סימנתם';
+    fill('had', r.ifYouHad, true);
+    $('before-box').hidden = !r.before.length;
+    $('before-head').textContent = r.before.length + ' הטבות שצריך להפעיל לפני הקנייה';
+    fill('before', r.before, true);
+  }
+})();
+</script>
+</body>
+</html>
