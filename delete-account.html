@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuPop: מחיקת חשבון</title>
+<meta name="description" content="מחיקת חשבון KuPop והנתונים שלו מהשרת.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06130D">
+<link rel="canonical" href="https://www.kupop.co.il/delete-account.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="nav.css">
+<script src="nav.js"></script>
+<script src="delete-account.js"></script>
+<style>
+.del-btn{display:inline-block; min-height:52px; padding:12px 24px; font:inherit; font-size:1.05rem; font-weight:600; color:#fff;
+  background:var(--green); border:0; border-radius:16px; cursor:pointer}
+.del-btn[disabled]{opacity:.5; cursor:default}
+#status{margin-top:16px; font-weight:600}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="logo.svg" alt="">KuPop</a>
+</header>
+<main>
+  <h1>מחיקת חשבון</h1>
+  <p id="intro"></p>
+  <p>מה נמחק: המייל, השם, הקישור למכשיר ומצב המנוי. מה נשאר: מזהה מוצפן של המכשיר, כדי שהחודש החינמי לא יינתן שוב (פרטים ב<a href="privacy.html">מדיניות הפרטיות</a>).</p>
+  <p>מוחקים מהאפליקציה? הגדרות ← מנוי ← מחיקת החשבון.</p>
+  <button class="del-btn" id="go" type="button">כניסה עם Google ומחיקה</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p><a id="play" href="#">ביטול המנוי ב-Google Play</a></p>
+</main>
+<footer>
+  <a href="./">KuPop</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="contact.html">יצירת קשר</a>
+</footer>
+<script type="module">
+// PLACEHOLDER: the web app's config from Firebase Console (Project settings, Your apps, Web). Until it is filled
+// in, the page says deletion is not available here yet and loads nothing from Google.
+const FIREBASE_CONFIG = { apiKey: 'TODO', authDomain: 'TODO', projectId: 'TODO', appId: 'TODO' };
+const SDK = 'https://www.gstatic.com/firebasejs/12.6.0/';
+const D = window.KuPopDelete;
+const go = document.getElementById('go');
+const status = document.getElementById('status');
+document.getElementById('intro').textContent = D.INTRO_TEXT;
+document.getElementById('play').href = D.PLAY_LINK;
+
+if (!D.configured(FIREBASE_CONFIG)) {
+  go.disabled = true;
+  status.textContent = 'המחיקה מהאתר עוד לא פתוחה. בינתיים כתבו לנו מעמוד יצירת הקשר ונמחק תוך 30 יום.';
+} else {
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    status.textContent = '';
+    const { initializeApp } = await import(SDK + 'firebase-app.js');
+    const { getAuth, GoogleAuthProvider, signInWithPopup, signOut } = await import(SDK + 'firebase-auth.js');
+    const { getFunctions, httpsCallable } = await import(SDK + 'firebase-functions.js');
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const result = await D.deleteFlow({
+      signIn: async () => (await signInWithPopup(auth, new GoogleAuthProvider())).user,
+      confirm: async (email) => window.confirm('למחוק את החשבון של ' + (email || 'Google') + '? אי אפשר לבטל את זה.'),
+      callDelete: () => httpsCallable(getFunctions(app, D.REGION), 'deleteAccount')(),
+      signOut: () => signOut(auth),
+    });
+    status.textContent = result.message || '';
+    go.disabled = result.state === 'deleted';
+  });
+}
+</script>
+</body>
+</html>

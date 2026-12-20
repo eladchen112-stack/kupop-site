@@ -13,7 +13,11 @@
     return memberOk && networkOk;
   }
 
-  function value(b) { return (b.discount && typeof b.discount.value === 'number') ? b.discount.value : 0; }
+  // A value the source writes as "עד X%" (discount.upTo, portal cashback) is a ceiling, not a promise: it sorts as zero.
+  function value(b) {
+    if (!b.discount || b.discount.upTo || typeof b.discount.value !== 'number') return 0;
+    return b.discount.value;
+  }
 
   function byConfidenceThenValue(a, b) {
     if (a.unsureOnline !== b.unsureOnline) return a.unsureOnline ? 1 : -1;
@@ -66,6 +70,7 @@
   /** A short value tag. Product deals carry their value in the title, so they get no tag. */
   function valueLabel(d) {
     if (!d || typeof d.value !== 'number') return '';
+    if (d.upTo) return 'עד ' + d.value + '% קאשבק';
     if (d.kind === 'percent') return d.value + '% הנחה';
     if (d.kind === 'points_percent') return d.value + '% בנקודות';
     if (d.kind === 'fixed') return d.currency === 'USD' ? d.value + '$' : d.value + ' ₪';
