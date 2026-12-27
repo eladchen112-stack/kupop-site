@@ -77,7 +77,25 @@
     return '';
   }
 
-  var api = { missedFor: missedFor, searchStores: searchStores, valueLabel: valueLabel, AT_CHECKOUT: AT_CHECKOUT };
+  // THE SWITCH (gate G4, docs/TRACKED-LINKS.md). Empty: the button keeps the page's plain Play link. To count
+  // the installs that come from this page, set it to
+  // 'https://play.google.com/store/apps/details?id=il.kupop.app' and run site/deploy.sh. Nothing else changes.
+  var PLAY_URL = '';
+
+  /**
+   * The Play link of one channel: `referrer` carries utm_source and utm_campaign, which is what Play Console's
+   * acquisition report groups installs by. '' when there is no public listing yet, or when a word is not a plain
+   * lowercase tag: nothing a visitor typed or picked (a store, a club) may ever reach the link.
+   */
+  function playLink(url, source, campaign) {
+    var tag = /^[a-z0-9_-]{1,40}$/;
+    if (!url || !tag.test(source) || !tag.test(campaign)) return '';
+    return url + (url.indexOf('?') < 0 ? '?' : '&') + 'referrer=' +
+      encodeURIComponent('utm_source=' + source + '&utm_campaign=' + campaign);
+  }
+
+  var api = { missedFor: missedFor, searchStores: searchStores, valueLabel: valueLabel, AT_CHECKOUT: AT_CHECKOUT,
+    PLAY_URL: PLAY_URL, playLink: playLink };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KuPopMissed = api;
 })(this);

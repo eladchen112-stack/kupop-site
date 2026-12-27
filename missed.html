@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KuPop: מה חיכה לך בחנות?</title>
+<title>KuPop · הטבות לפי חנות</title>
 <meta name="description" content="בוחרים חנות ומסמנים אילו מועדונים וכרטיסים יש לכם, ורואים אילו הטבות יש שם, עם מקור רשמי לכל אחת. בלי התקנה ובלי הרשמה.">
 <meta name="theme-color" content="#06130D">
 <link rel="canonical" href="https://www.kupop.co.il/missed.html">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="KuPop">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://www.kupop.co.il/missed.html">
-<meta property="og:title" content="מה חיכה לך בהזמנה האחרונה?">
+<meta property="og:title" content="אילו הטבות יש לכם בחנות?">
 <meta property="og:description" content="בוחרים חנות ומסמנים מה יש לכם. 10 שניות, בלי התקנה.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="legal.css">
@@ -61,7 +61,7 @@ summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-it
   <nav class="nav-menu" id="nav-menu" aria-label="תפריט ראשי">
     <ul class="nav-links">
       <li><a href="./#how">איך זה עובד</a></li>
-      <li><a href="missed.html" aria-current="page">מה חיכה לי?</a></li>
+      <li><a href="missed.html" aria-current="page">הטבות לפי חנות</a></li>
       <li><a href="./#faq">שאלות נפוצות</a></li>
       <li><a href="contact.html">יצירת קשר</a></li>
     </ul>
@@ -70,11 +70,11 @@ summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-it
 </header>
 <main>
 <section>
-  <h1>מה חיכה לך בהזמנה האחרונה?</h1>
+  <h1>אילו הטבות יש לכם בחנות?</h1>
   <p>בוחרים את החנות ומסמנים אילו מועדונים וכרטיסים יש לכם. לא צריך להתקין כלום, והבחירות נשארות בדפדפן שלכם.</p>
 
   <div class="search">
-    <label for="q"><strong>באיזו חנות קניתם?</strong></label>
+    <label for="q"><strong>באיזו חנות קונים?</strong></label>
     <input id="q" type="search" autocomplete="off" placeholder="למשל: טרמינל X, פוקס, shein" aria-describedby="status" aria-controls="hits">
     <ul class="hits" id="hits" aria-label="חנויות שנמצאו"></ul>
   </div>
@@ -101,7 +101,7 @@ summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-it
 
   <div class="cta">
     <p><strong>KuPop מקפיצה את זה לבד,</strong> ברגע שנכנסים לחנות באפליקציה או באתר בכרום. בלי לחפש ובלי לזכור.</p>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=il.kupop.app">להורדה מ-Google Play</a>
+    <a class="btn" id="cta-btn" href="https://play.google.com/store/apps/details?id=il.kupop.app">להורדה מ-Google Play</a>
   </div>
   <p class="meta">מידע בלבד. כל הטבה מגיעה מעמוד רשמי (הקישור "מקור"), ותנאים יכולים להשתנות, אז בודקים בחנות לפני התשלום.
     חסרה הטבה או חנות? <a href="contact.html">ספרו לנו</a>.</p>
@@ -109,7 +109,7 @@ summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-it
 </main>
 
 <footer>
-  <a href="./">KuPop</a><a href="missed.html" aria-current="page">מה חיכה לי?</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="contact.html">יצירת קשר</a>
+  <a href="./">KuPop</a><a href="missed.html" aria-current="page">הטבות לפי חנות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="contact.html">יצירת קשר</a>
 </footer>
 
 <script src="missed.js"></script>
@@ -121,6 +121,10 @@ summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-it
   var M = window.KuPopMissed;
   var $ = function (id) { return document.getElementById(id); };
   var state = { benefits: [], stores: [], clubs: {}, store: null, owned: load() };
+
+  // The channel tag on the Play button: off while missed.js has no PLAY_URL, and then the button keeps its plain Play link.
+  var play = M.playLink(M.PLAY_URL, 'calculator', 'missed');
+  if (play) { $('cta-btn').href = play; $('cta-btn').textContent = 'להורדה מ-Google Play'; }
 
   function load() { try { return JSON.parse(localStorage.getItem('kupop.owned') || '[]'); } catch (e) { return []; } }
   function save() { try { localStorage.setItem('kupop.owned', JSON.stringify(state.owned)); } catch (e) {} }
@@ -217,7 +221,7 @@ summary{cursor:pointer; font-weight:700; min-height:44px; display:flex; align-it
     var n = r.yours.length;
     $('yours-head').textContent = n === 0
       ? (r.ifYouHad.length ? 'עם מה שסימנתם, אין כאן הטבה בקופה.' : 'אין לנו עדיין הטבה בקופה ' + (/^[֐-׿]/.test(state.store.name) ? 'ב' : 'ב-') + state.store.name + '.')
-      : n === 1 ? 'הטבה אחת חיכתה לכם בקופה:' : n + ' הטבות חיכו לכם בקופה:';
+      : n === 1 ? 'יש לכם הטבה אחת בקופה:' : 'יש לכם ' + n + ' הטבות בקופה:';
     fill('yours', r.yours, true);
     $('had-box').hidden = !r.ifYouHad.length;
     $('had-head').textContent = r.ifYouHad.length + ' הטבות נוספות עם מועדון או כרטיס שלא סימנתם';

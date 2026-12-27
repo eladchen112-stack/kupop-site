@@ -1,6 +1,8 @@
 // Top menu on narrow screens: opens and closes the panel. Loaded in <head> so the
 // "js" class is set before the first paint and the header never jumps.
 (function () {
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { taggedPlayLink: taggedPlayLink }; return; }
+
   document.documentElement.classList.add('js');
 
   function init() {
@@ -37,4 +39,21 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  // A visit from a tagged link (utm_source, utm_campaign) keeps the tag on the way to Google Play, so Play Console
+  // counts the install under its channel. The tag is read from the address of this page only: nothing is stored.
+  function tagPlayLink(event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (link) link.setAttribute('href', taggedPlayLink(link.getAttribute('href'), location.search));
+  }
+  ['pointerdown', 'click', 'auxclick'].forEach(function (type) { document.addEventListener(type, tagPlayLink, true); });
+
+  function taggedPlayLink(href, search) {
+    if (href.indexOf('https://play.google.com/store/apps/details?id=il.kupop.app') !== 0) return href;
+    var params = new URLSearchParams(search);
+    var tags = ['utm_source', 'utm_campaign'].filter(function (name) { return /^[\w.-]{1,40}$/.test(params.get(name) || ''); });
+    if (tags[0] !== 'utm_source') return href;
+    var referrer = tags.map(function (name) { return name + '=' + params.get(name); }).join('&');
+    return href.replace(/&referrer=[^&]*/, '') + '&referrer=' + encodeURIComponent(referrer);
+  }
 })();
