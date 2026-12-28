@@ -244,17 +244,32 @@ footer .brand{color:var(--text)}
   .cap{inset-inline:20px; width:auto; justify-content:flex-start; align-items:center; text-align:center; padding-top:78px}
   .cap h1{font-size:clamp(2rem,9vw,2.7rem)}
   .cap h2{font-size:clamp(1.9rem,8.4vw,2.5rem)}
-  .cap p{margin-top:12px; font-size:1rem}
+  .cap p{margin-top:12px; font-size:1rem; color:rgba(255,255,255,.88)}
   .eyebrow{margin-bottom:14px}
   .cta{justify-content:center; margin-top:18px; gap:10px}
-  .cta .btn{min-height:44px; padding:0 20px; font-size:.95rem}
+  .cta .btn{min-height:44px; padding:0 clamp(12px,4.4vw,20px); font-size:clamp(.84rem,4.2vw,.95rem)}
   .step-no{margin-bottom:8px}
   .hint{display:none}
+  .dots{inset:auto 0 12px 0; transform:none; display:flex; justify-content:center}
   #how,#faq{scroll-margin-top:24px}
   .glow-gold{background:radial-gradient(70% 40% at 50% 62%, rgba(255,194,26,.32), transparent 70%)}
   .sheet{border-radius:30px 30px 0 0; margin-top:-30px}
   .count small{text-align:start}
-  .join .orb{transform:scale(.55); transform-origin:0 0}
+  .join .orb{transform:scale(.4); transform-origin:0 0}
+  .join .orb.a{inset:-30px auto auto -26px}
+  .join .orb.b{inset:-26px auto auto 38px}
+  .join .orb.c{inset:-10px auto auto 92px}
+}
+/* a phone on its side: too low for text above the scene, so text and scene sit side by side */
+@media (max-height:480px) and (max-width:1000px) and (orientation:landscape){
+  .cap{inset-inline:20px auto; width:50vw; justify-content:center; align-items:flex-start; text-align:start; padding-top:52px}
+  .cap h1,.cap h2{font-size:clamp(1.5rem,8.4vh,2rem)}
+  .cap p{margin-top:8px; font-size:.92rem; line-height:1.5; color:rgba(255,255,255,.88)}
+  .eyebrow{margin-bottom:8px; padding:3px 12px; font-size:.78rem}
+  .step-no{margin-bottom:4px}
+  .cta{margin-top:12px; gap:10px; justify-content:flex-start}
+  .cta .btn{min-height:44px; padding:0 16px; font-size:.9rem}
+  .hint{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -515,6 +530,15 @@ footer .brand{color:var(--text)}
     phoneIn.prepend(s);
   }
 
+  // Phones: the scene gets the space under the caption, so nothing is ever drawn behind the text.
+  const pin = $('.pin'), scene = $('.scene');
+  let PH = 0, capEnd = [];
+  function measure() {
+    PH = pin.clientHeight; // not innerHeight: that one grows when the address bar hides, the stage does not
+    const end = caps.map(c => Math.max(...[...c.el.children].map(e => e.offsetTop + e.offsetHeight)));
+    capEnd = caps.flatMap((c, i) => [[Math.max(c.a, 0), end[i]], [Math.min(c.b, 1), end[i]]]);
+  }
+
   let W = innerWidth, H = innerHeight, target = 0, cur = 0, mx = 0, my = 0, cmx = 0, cmy = 0, raf = 0, lastSaved = -1;
   // A tab that loads with a zero-size viewport gives 0/0 here; never let NaN into the animation state.
   const readProgress = () => { const r = stage.getBoundingClientRect(), d = r.height - H; return d > 0 ? clamp(-r.top / d) : 0; };
@@ -526,15 +550,18 @@ footer .brand{color:var(--text)}
   }
 
   function render(p) {
-    const mobile = W < 820;
-    const bx = mobile ? 0 : -W * .21, by = mobile ? H * .175 : H * .02;
-    const fit = mobile ? Math.min(1, (H * .5) / 600) : Math.min(1.12, (H * .8) / 600);
+    const side = H <= 480 && W <= 1000 && W > H, mobile = W < 820 && !side; // side: a phone held sideways
+    const top = mobile ? kf(p, capEnd) + 14 : 0, room = PH - 30 - top;
+    const bx = mobile ? 0 : -W * (side ? .27 : .21), by = mobile ? top + room / 2 - PH / 2 : side ? 26 : H * .02;
+    const fit = mobile ? clamp(room / 640, .2, .74) : side ? (H - 84) / 670 : Math.min(1.12, (H * .8) / 600);
+    scene.style.opacity = mobile && room < 120 ? 0 : 1; // split screen: only the text fits
+    scene.style.perspectiveOrigin = mobile ? `50% ${top + room / 2}px` : '';
 
     // phone
     const ry = kf(p, [[0, -32], [.16, -46], [.34, -18], [.46, 0], [.60, 0], [.76, 7], [.92, -12], [1, -22]]);
     const rx = kf(p, [[0, 14], [.16, 20], [.34, 8], [.46, 0], [.60, 2], [.76, -2], [.92, 9], [1, 16]]);
     const rz = kf(p, [[0, 6], [.16, 10], [.34, 2], [.46, 0], [.92, 2], [1, 5]]);
-    const sc = kf(p, [[0, .9], [.16, .72], [.34, .95], [.46, 1.06], [.76, 1.08], [.92, .98], [1, .86]]) * fit;
+    const sc = (mobile ? kf(p, [[0, .94], [.16, .84], [.34, .94], [.46, 1], [.76, 1], [1, .92]]) : kf(p, [[0, .9], [.16, .72], [.34, .95], [.46, 1.06], [.76, 1.08], [.92, .98], [1, .86]])) * fit;
     const pz = kf(p, [[0, 0], [.16, -260], [.34, -40], [.46, 50], [.76, 70], [1, -120]]);
     phone.style.transform = `translate3d(${bx}px,${by}px,${pz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
     shadow.style.transform = `translate3d(${bx}px,${by + 330 * sc}px,${pz - 60}px) rotateX(82deg) scale(${sc * 1.1})`;
@@ -542,11 +569,12 @@ footer .brand{color:var(--text)}
     // floating cards: spread, face the viewer, then fly into the phone
     const sp = kf(p, [[0, 1], [.16, 1.05], [.30, 1.42], [.36, 1.3], [.48, 0]]);
     const co = kf(p, [[0, 1], [.40, 1], [.475, 0]]);
-    const cs = kf(p, [[0, 1], [.30, 1.14], [.48, .25]]) * (mobile ? .66 : 1);
-    const k = mobile ? .6 : 1;
+    const small = mobile ? clamp(fit / .62, .74, 1.1) : side ? .5 : 1; // cards shrink with the phone
+    const cs = kf(p, [[0, 1], [.30, mobile ? 1 : 1.14], [.48, .25]]) * (mobile ? .66 * small : small);
+    const kx = mobile ? clamp(W / 660, .46, .62) : small, ky = mobile ? .6 * fit / .62 : small;
     for (const c of cards) {
       const spin = Math.min(p, .48) * c.spin;
-      c.el.style.transform = `translate3d(${bx + c.x * sp * k}px,${by + c.y * sp * k}px,${c.z * sp}px) rotateX(${c.rx * (1 - p)}deg) rotateY(${c.ry + spin}deg) rotateZ(${c.rz}deg) scale(${cs})`;
+      c.el.style.transform = `translate3d(${bx + c.x * (mobile ? Math.min(sp, 1.1) : sp) * kx}px,${by + (mobile || side ? Math.max(c.y, mobile ? -285 : -170) * Math.min(sp, 1) : c.y * sp) * ky}px,${c.z * sp}px) rotateX(${c.rx * (1 - p)}deg) rotateY(${c.ry + spin}deg) rotateZ(${c.rz}deg) scale(${cs})`;
       c.el.style.opacity = co;
       c.el.style.visibility = co < .01 ? 'hidden' : 'visible';
     }
@@ -570,7 +598,7 @@ footer .brand{color:var(--text)}
     notif.style.opacity = Math.min(range(p, .535, .56), 1 - nOut);
 
     // the coin jumps out of the screen, like in the logo
-    const from = [44, -196, 24], to = mobile ? [112, -300, 150] : [215, -235, 200];
+    const from = [44, -196, 24], to = mobile || side ? [118, -250, 90] : [215, -235, 200];
     const cT = range(p, .585, .70), drop = range(p, .755, .80);
     if (drop > 0) {
       const e = inOut(drop);
@@ -590,7 +618,7 @@ footer .brand{color:var(--text)}
       const fi = c.a < 0 ? 1 : range(p, c.a, c.a + .035), fo = c.b > 1 ? 1 : 1 - range(p, c.b - .035, c.b);
       const o = Math.min(fi, fo);
       c.el.style.opacity = o;
-      c.el.style.transform = `translate3d(0,${(1 - fi) * 40 - (1 - fo) * 40}px,0)`;
+      c.el.style.transform = `translate3d(0,${(1 - fi) * (mobile ? 12 : 40) - (1 - fo) * 40}px,0)`;
       c.el.style.visibility = o < .02 ? 'hidden' : 'visible';
     }
     let ch = 0; chapterStart.forEach((s, i) => { if (p >= s) ch = i; });
@@ -624,9 +652,10 @@ footer .brand{color:var(--text)}
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
   addEventListener('scroll', () => { target = readProgress(); kick(); }, { passive: true });
-  addEventListener('resize', () => { W = innerWidth; H = innerHeight; target = readProgress(); kick(); });
+  addEventListener('resize', () => { W = innerWidth; H = innerHeight; measure(); target = readProgress(); kick(); });
   if (HOVER && !RM) addEventListener('pointermove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; kick(); }, { passive: true });
-  target = cur = readProgress(); frame();
+  measure(); target = cur = readProgress(); frame();
+  if (document.fonts) document.fonts.ready.then(() => { measure(); kick(); }); // Rubik can change where the lines break
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
