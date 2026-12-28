@@ -1,0 +1,51 @@
+{
+  "ucp": {
+    "version": "2026-08-25",
+    "services": {
+      "dev.ucp.shopping": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/2026-08-25/specification/overview",
+          "transport": "mcp",
+          "schema": "https://ucp.dev/2026-08-25/services/shopping/mcp.openrpc.json"
+        }
+      ]
+    },
+    "capabilities": {
+      "dev.ucp.shopping.cart": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/2026-08-25/specification/cart",
+          "schema": "https://ucp.dev/2026-08-25/schemas/shopping/cart.json"
+        }
+      ],
+      "dev.ucp.shopping.discount": [
+        {
+          "version": "2026-08-25",
+          "extends": [
+            "dev.ucp.shopping.cart"
+          ]
+        }
+      ],
+      "dev.ucp.shopping.catalog.search": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/2026-08-25/specification/catalog/search",
+          "schema": "https://ucp.dev/2026-08-25/schemas/shopping/catalog_search.json"
+        }
+      ]
+    },
+    "payment_handlers": {}
+  },
+  "keys": [
+    {
+      "kid": "OpH3KTQacubS49Lh9zm5k2WHr8vK9olEg95P8PBtTtk",
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "-Nfnt8WByaIWEe-ski_-ad2pk67bjfY8MYS5D0N41Fc",
+      "y": "BtIP3lW_JoPqKLB_Uiu6G7QlE3FI2BC5REHvBADA1eo",
+      "use": "sig",
+      "alg": "ES256"
+    }
+  ]
+}
