@@ -47,5 +47,16 @@
       "use": "sig",
       "alg": "ES256"
     }
+  ],
+  "signing_keys": [
+    {
+      "kid": "OpH3KTQacubS49Lh9zm5k2WHr8vK9olEg95P8PBtTtk",
+      "crv": "P-256",
+      "kty": "EC",
+      "x": "-Nfnt8WByaIWEe-ski_-ad2pk67bjfY8MYS5D0N41Fc",
+      "y": "BtIP3lW_JoPqKLB_Uiu6G7QlE3FI2BC5REHvBADA1eo",
+      "use": "sig",
+      "alg": "ES256"
+    }
   ]
 }
